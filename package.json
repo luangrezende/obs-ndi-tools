@@ -1,0 +1,21 @@
+{
+  "name": "obs-ndi-tools",
+  "version": "0.1.0",
+  "description": "Small OBS helpers for webcam/NDI setups: auto-restart a frozen source, measure audio/video lag with a clap test, and a tiny obs-websocket CLI.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Luan Gomes",
+  "repository": "github:luangrezende/obs-ndi-tools",
+  "keywords": ["obs", "obs-websocket", "ndi", "distroav", "webcam", "av-sync", "streaming"],
+  "bin": {
+    "obs-freeze-watchdog": "bin/obs-freeze-watchdog.mjs",
+    "av-sync": "bin/av-sync.mjs",
+    "obs-cli": "bin/obs-cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
