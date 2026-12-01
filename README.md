@@ -7,6 +7,26 @@ Three small [OBS](https://obsproject.com) tools for a webcam or [NDI](https://nd
 that froze, measure how far video lags audio, and script OBS from a terminal. No npm dependencies: Node.js 22+ and,
 for the clap test, ffmpeg.
 
+```mermaid
+flowchart LR
+    cfg["OBS obs-websocket config.json<br/>or OBS_WS_* env vars"]
+    obs["OBS Studio<br/>(WebSocket server)"]
+    src["NDI or webcam source"]
+    wd["obs-freeze-watchdog"]
+    cli["obs-cli"]
+    avs["av-sync"]
+    ff["ffmpeg"]
+    rec["recording file"]
+    cfg -->|"port, password"| wd
+    cfg -->|"port, password"| cli
+    src -->|"video"| obs
+    wd -->|"GetSourceScreenshot, SetInputSettings active"| obs
+    cli -->|"StartRecord, StopRecord, GetInputSettings, any request"| obs
+    obs -->|"records"| rec
+    rec -->|"input"| avs
+    avs -->|"astats and signalstats"| ff
+```
+
 | Tool | Problem it solves |
 |---|---|
 | **`obs-freeze-watchdog`** | An NDI (or other) source in OBS sometimes freezes on the last frame and stays frozen. The watchdog grabs a tiny thumbnail every few seconds and, when it stops changing, deactivates and reactivates the source. |
@@ -27,7 +47,7 @@ another over NDI for eye-contact video in calls; tests pass on Windows and Ubunt
   `obs-cli` here is a few Node scripts that read the WebSocket port and password from OBS's own config, and include
   `inspect`, `meter` and `shot` for debugging a camera setup.
 
-## Setup
+## Quick start
 
 1. OBS 28+ with WebSocket on: *Tools → WebSocket Server Settings → Enable WebSocket server*.
 2. Node.js 22 or newer. Used day to day on Windows and tested on Ubuntu in CI; macOS is untested but the tools
